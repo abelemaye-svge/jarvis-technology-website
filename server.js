@@ -45,6 +45,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06101f">
   <meta name="description" content="JARVIS Network & Security Systems delivers networking, CCTV, access control and connectivity solutions in Addis Ababa, Ethiopia.">
+  <meta name="google-site-verification" content="POz2ZfompsYXCEvfCbavIuq3s56ae5uLUMLedssZ8eU" />
   <meta name="keywords" content="network installation Addis Ababa, CCTV installation Ethiopia, structured cabling, access control, fiber optic">
   <meta property="og:title" content="JARVIS | Network & Security Systems">
   <meta property="og:description" content="Intelligent connectivity. Reliable protection.">
