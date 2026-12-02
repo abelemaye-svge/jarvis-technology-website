@@ -528,7 +528,17 @@ const server = http.createServer(async (req, res) => {
     }
   }
   
-  
+ if (req.method === 'GET' && url.pathname === '/sitemap.xml') {
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://jarvis-technology-website.onrender.com/</loc>
+  </url>
+</urlset>`;
+    return send(res, 200, sitemap, {
+      'Content-Type': 'application/xml; charset=utf-8'
+    });
+  } 
 
    return json(res, 404, { error: 'Not found.' });
 });
