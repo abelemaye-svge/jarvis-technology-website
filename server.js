@@ -95,6 +95,7 @@ const html = `<!doctype html>
     .hero:before,.hero:after{content:"";position:absolute;pointer-events:none}
     .hero:before{inset:0;background:linear-gradient(90deg,#050d1b 0%,rgba(5,13,27,.97) 31%,rgba(5,13,27,.76) 49%,rgba(5,13,27,.05) 100%),linear-gradient(0deg,rgba(3,10,20,.38),transparent 32%),url("${HERO_IMAGE}") center 44%/cover no-repeat;opacity:.92}
     .hero:after{inset:0;background:linear-gradient(135deg,transparent 0 56%,rgba(0,212,245,.12) 56.1%,transparent 56.4%),linear-gradient(315deg,transparent 0 94%,rgba(0,194,239,.32) 94.2%,transparent 94.5%);mix-blend-mode:screen}
+    .hero-mobile-visual{display:none}
     .hero-inner{position:relative;z-index:1;padding:82px 0 75px;max-width:680px}
     .hero h1{font-size:clamp(2.65rem,5.6vw,5rem);line-height:.99;letter-spacing:-.055em;margin:21px 0 20px;font-weight:900}
     .hero h1 span{display:block;color:var(--cyan);text-shadow:0 0 24px rgba(0,213,239,.15)}
@@ -197,6 +198,66 @@ const html = `<!doctype html>
     @media(max-width:1100px){.brand{min-width:190px}.brand-word{font-size:1.55rem}.nav-links{gap:15px}.nav-cta .btn{padding:0 13px}.services-layout{grid-template-columns:175px 1fr}.service-grid{grid-template-columns:repeat(3,1fr)}.service-card:nth-child(n+4){display:none}.service-image{height:135px}.project-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:800px){.container{width:min(100% - 34px,var(--max))}.topbar-inner{justify-content:center;gap:14px;flex-wrap:wrap;padding:7px 0}.topbar a{font-size:.68rem}.nav{height:70px}.brand{min-width:0}.brand-mark{width:42px;height:48px}.brand-word{font-size:1.45rem}.nav-cta{margin-left:auto}.nav-cta .btn{display:none}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:14px 22px 22px;background:rgba(4,13,25,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:4px}.nav-links.open{display:flex}.nav-links a{padding:12px 7px;border-bottom:1px solid rgba(130,180,200,.1)}.nav-links a.active:after{display:none}.hero{min-height:590px}.hero:before{background:linear-gradient(90deg,rgba(5,13,27,.98) 0%,rgba(5,13,27,.88) 48%,rgba(5,13,27,.38) 100%),linear-gradient(0deg,rgba(3,10,20,.55),transparent 70%),url("${HERO_IMAGE}") 58% center/cover no-repeat}.hero-inner{padding:75px 0 110px}.hero h1{font-size:clamp(2.7rem,9vw,4.45rem)}.hero-copy{font-size:.98rem;max-width:490px}.hero-chip{right:17px;bottom:20px}.trust-inner{gap:8px}.trust-item{font-size:.69rem;gap:7px}.section{padding:76px 0}.section-heading{align-items:start;flex-direction:column}.services-layout{grid-template-columns:1fr;gap:22px}.services-aside{display:block;padding:0}.services-aside h2{font-size:1.95rem}.services-aside p{max-width:540px}.service-grid{grid-template-columns:repeat(2,1fr)}.service-card:nth-child(n+4){display:block}.service-card:last-child{display:none}.service-image{height:126px}.about-grid{grid-template-columns:1fr;gap:28px}.about-panel{max-width:600px}.contact-grid{grid-template-columns:1fr;gap:32px}.contact-copy>p{max-width:580px}.footer-main{align-items:flex-start;flex-direction:column}.footer-links{gap:14px}}
     @media(max-width:520px){.container{width:calc(100% - 30px)}.topbar-inner{gap:9px}.topbar a:first-child{display:none}.brand-sub{font-size:.46rem}.hero{min-height:610px}.hero:before{background:linear-gradient(90deg,rgba(5,13,27,.97) 0%,rgba(5,13,27,.88) 67%,rgba(5,13,27,.58) 100%),linear-gradient(0deg,rgba(3,10,20,.65),transparent 75%),url("${HERO_IMAGE}") 57% center/cover no-repeat .hero-inner{padding:66px 0 140px}.hero h1{font-size:2.75rem}.hero-copy{font-size:.92rem}.hero-actions{gap:9px}.hero-actions .btn{width:100%}.hero-chip{left:15px;right:auto;bottom:18px;max-width:235px;padding:11px 14px}.trust-inner{grid-template-columns:1fr;gap:12px;padding:16px 0}.trust-item{justify-content:flex-start;font-size:.78rem}.service-grid{grid-template-columns:1fr;gap:13px}.service-card:last-child{display:block}.service-image{height:155px}.service-body{padding:15px 16px 17px}.service-body h3{font-size:.98rem}.service-body p{font-size:.82rem}.about-points{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.project-card{min-height:205px}.process-grid{grid-template-columns:1fr;gap:27px;margin-top:30px}.process-step{padding:0 0 0 0;display:grid;grid-template-columns:46px 1fr;column-gap:15px}.process-step:not(:last-child):after{left:21px;right:auto;top:49px;bottom:-24px;width:1px;height:auto;background:linear-gradient(180deg,rgba(26,213,239,.55),rgba(26,213,239,.04))}.step-no{grid-row:span 2}.process-step h3{margin:0 0 4px}.process-step p{max-width:none}.contact-form{padding:21px 16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-bottom{align-items:stretch;flex-direction:column}.form-bottom .btn{width:100%}.footer-bottom{align-items:flex-start;flex-direction:column}.footer-tagline{font-size:.62rem}}
+    /* PHONE HERO IMAGE LAYOUT */
+@media(max-width:520px){
+  .hero{
+    display:block;
+    min-height:0;
+    background:#050d1b;
+    isolation:isolate;
+  }
+
+  .hero:before{
+    z-index:0;
+    background:linear-gradient(
+      180deg,
+      rgba(5,13,27,.12),
+      rgba(5,13,27,.35)
+    );
+    opacity:1;
+  }
+
+  .hero-mobile-visual{
+    display:block;
+    position:relative;
+    z-index:1;
+    width:100%;
+    aspect-ratio:810/323;
+    overflow:hidden;
+    background:#050d1b;
+  }
+
+  .hero-mobile-visual img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+  }
+
+  .hero-mobile-visual:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+      180deg,
+      transparent 58%,
+      #050d1b 100%
+    );
+    pointer-events:none;
+  }
+
+  .hero:after{z-index:2}
+
+  .hero-inner{
+    position:relative;
+    z-index:3;
+    padding:28px 0 140px;
+    max-width:680px;
+  }
+
+  .hero-chip{z-index:4}
+}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   @media(max-width:800px) {
   .service-image {
@@ -217,6 +278,7 @@ const html = `<!doctype html>
     background-color:#071526;
   }
 }
+  
   </style>
 </head>
 <body>
@@ -237,7 +299,11 @@ const html = `<!doctype html>
   </nav></div>
 
   <main>
-    <section class="hero" id="home"><div class="container"><div class="hero-inner">
+    <section class="hero" id="home">
+<div class="hero-mobile-visual" aria-hidden="true">
+<img src="${HERO_IMAGE}" alt="">
+</div>
+<div class="container"><div class="hero-inner">
       <span class="eyebrow">Networking · Security · Technology</span>
       <h1>Intelligent Connectivity.<span>Reliable Protection.</span></h1>
       <p class="hero-copy">JARVIS Network &amp; Security Systems delivers practical networking, CCTV and technology solutions that help keep your business, home and organization connected and secure.</p>
